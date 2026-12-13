@@ -20,6 +20,8 @@ import {
   XCircle,
   Zap,
   type LucideIcon,
+  DatabaseZap,
+  ShieldAlert,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -121,6 +123,8 @@ const FLOW_NODE_ICONS: Record<FlowNodeId, LucideIcon> = {
   escalation: UserRound,
   evaluation: ClipboardCheck,
   declined: Ban,
+  qualifiedPull: DatabaseZap,
+  titleFlag: ShieldAlert,
   hotLead: Flame,
 };
 

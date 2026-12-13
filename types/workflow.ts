@@ -332,6 +332,8 @@ export interface WorkflowRun {
   snowflakeData: SnowflakeData | null;
   /** Vehicle-history lookup; `null` when the feed was never attempted. */
   experianData: ExperianData | null;
+  /** Demo: staged data flow (free screen → preliminary → paid pull → deal). */
+  dataStages?: import("@/lib/data-stages").DataStages;
 }
 
 export const PHASE_ORDER: readonly WorkflowPhaseType[] = [

@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { LandingPage } from "@/components/landing/landing-page";
 
-export default function Home(): never {
-  redirect("/dashboard");
+export default function Home(): React.JSX.Element {
+  return <LandingPage />;
 }

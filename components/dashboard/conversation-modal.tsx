@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Input } from "@/components/ui/input";
+import { DealDataPanel } from "@/components/dashboard/deal-data-panel";
 import { SmsMessageBubble } from "@/components/dashboard/sms-message-bubble";
 import { DEFAULT_QUIET_TIME_ZONE } from "@/lib/outreach-config";
 import { cn } from "@/lib/utils";
@@ -173,6 +174,8 @@ export function ConversationModal(): React.JSX.Element | null {
             <X className="size-5" />
           </button>
         </div>
+
+        {run.dataStages && <DealDataPanel stages={run.dataStages} />}
 
         <div className="flex-1 overflow-y-auto">
           <div className="flex flex-col gap-1 px-5 py-5">

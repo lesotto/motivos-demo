@@ -706,8 +706,50 @@ export function mapRunToFlowNodeStatuses(
   applyRunLevelOutcomes(run, statuses);
   applyTerminalLeadOutcomes(allEvents, run, statuses);
   applyCanvasTopologyStatuses(statuses);
+  applyStagedDataStatuses(allEvents, statuses);
 
   return statuses;
+}
+
+/** Demo staged-data nodes: preliminary estimate, qualified pull, title flag. */
+function applyStagedDataStatuses(
+  events: readonly WorkflowEvent[],
+  statuses: Partial<Record<FlowNodeId, FlowNodeRunStatus>>,
+): void {
+  const has = (t: string): boolean => events.some((e) => e.eventType === t);
+  const flagged = events.some((e) => e.eventType === "data.experian" && e.state === "blocked");
+  if (has("data.prelim_estimate") && statuses.hardStops !== "failed") statuses.valuation = "completed";
+  if (has("data.qualified")) statuses.qualifiedPull = flagged ? "flagged" : "completed";
+  if (flagged) {
+    statuses.titleFlag = "flagged";
+    statuses.evaluation = "skipped";
+  }
+}
+
+function stagedNodeFor(event: WorkflowEvent): FlowNodeId | null {
+  if (event.eventType === "data.prelim_estimate") return "valuation";
+  if (event.eventType === "data.qualified" || event.eventType === "valuation.computed") return "qualifiedPull";
+  if (event.eventType === "data.experian") return event.state === "blocked" ? "titleFlag" : "qualifiedPull";
+  if (event.eventType === "data.payoff" || event.eventType === "data.equity") return "hotLead";
+  return null;
+}
+
+function routeStagedDataEvents(
+  map: Partial<Record<FlowNodeId, FlowNodeEventDetail[]>>,
+  events: readonly WorkflowEvent[],
+): void {
+  const staged = new Map<string, FlowNodeId>();
+  for (const e of events) {
+    const node = stagedNodeFor(e);
+    if (node) staged.set(e.id, node);
+  }
+  for (const key of Object.keys(map) as FlowNodeId[]) {
+    map[key] = (map[key] ?? []).filter((d) => !staged.has(d.id) && !d.id.startsWith("valuation-summary-"));
+  }
+  for (const e of events) {
+    const node = staged.get(e.id);
+    if (node) pushNodeEvent(map, node, e);
+  }
 }
 
 /** Side-panel-style event line for a canvas node hover tooltip. */
@@ -1175,6 +1217,7 @@ export function mapRunToFlowNodeEvents(
   appendDeclineTooltipEvents(map, events, run);
   prependValuationSummary(map, run, pastOutreach);
   enrichEscalationDetails(map, events);
+  routeStagedDataEvents(map, events);
   sortAndPruneNodeEvents(map);
 
   return map;

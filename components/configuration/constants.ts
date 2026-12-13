@@ -19,6 +19,12 @@ export const CONFIGURATION_SECTIONS: ConfigurationSectionItem[] = [
     description: "Configure the live Service to Sales workflow",
   },
   {
+    id: "data-staging",
+    label: "Data staging",
+    title: "Data staging",
+    description: "Free data first; paid KBB, Experian and payoff calls only once a customer qualifies",
+  },
+  {
     id: "notifications",
     label: "Notifications",
     title: "Notification routing",

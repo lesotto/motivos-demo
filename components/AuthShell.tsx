@@ -8,7 +8,7 @@ const brandCopy = {
   headline: "Dealer operations,",
   headlineAccent: "orchestrated.",
   description:
-    "Manage agents, workflows, and performance across your workspace.",
+    "Free data screens every repair order. Paid valuation and title checks run only after a customer says yes.",
 } as const;
 
 function AuthBrandPanel(): React.JSX.Element {

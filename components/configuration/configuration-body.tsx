@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 
 import { AgentFlowFields } from "@/components/configuration/agent-flow-fields";
+import { DataStagingFields } from "@/components/configuration/data-staging-fields";
 import { ConfigurationPanel } from "@/components/configuration/configuration-panel";
 import { CONFIGURATION_SECTIONS } from "@/components/configuration/constants";
 import {
@@ -73,6 +74,8 @@ function renderSectionContent(sectionId: string): ReactNode {
       return <WorkflowParamsFields />;
     case "agent-flow":
       return <AgentFlowFields />;
+    case "data-staging":
+      return <DataStagingFields />;
     case "notifications":
       return <NotificationFields />;
     case "sms-content":

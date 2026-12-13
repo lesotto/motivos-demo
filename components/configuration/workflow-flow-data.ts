@@ -90,6 +90,8 @@ export type FlowNodeId =
   | "escalation"
   | "evaluation"
   | "declined"
+  | "qualifiedPull"
+  | "titleFlag"
   | "hotLead";
 
 export type FlowEdgeType = "h" | "v" | "fan";
@@ -134,7 +136,7 @@ export interface FlowPoint {
  * Left-to-right layout: every branch exits to the right of its source.
  * Happy path stays on MAIN_Y; alternate outcomes sit on UPPER/LOWER in later columns.
  */
-export const FLOW_CANVAS_WIDTH = 2720;
+export const FLOW_CANVAS_WIDTH = 3000;
 export const FLOW_CANVAS_HEIGHT = 460;
 export const FLOW_NODE_WIDTH = 176;
 export const FLOW_NODE_HEIGHT = 68;
@@ -197,8 +199,8 @@ export const FLOW_NODES: Record<FlowNodeId, FlowCanvasNode> = {
     y: MAIN_Y,
     tone: "standard",
     iconAccent: "navy",
-    title: "Valuation",
-    detail: "Calculate sale valuation",
+    title: "Preliminary estimate",
+    detail: "Free sources · no paid calls",
   },
   softStops: {
     x: colX(5),
@@ -235,8 +237,24 @@ export const FLOW_NODES: Record<FlowNodeId, FlowCanvasNode> = {
     title: "First decline",
     detail: "Outreach ended",
   },
-  evaluation: {
+  qualifiedPull: {
     x: colX(7),
+    y: MAIN_Y,
+    tone: "standard",
+    iconAccent: "teal",
+    title: "Qualified data pull",
+    detail: "KBB + Experian, only after yes",
+  },
+  titleFlag: {
+    x: colX(8),
+    y: UPPER_Y,
+    tone: "mid",
+    iconAccent: "amber",
+    title: "Manager review",
+    detail: "Title flagged · no value texted",
+  },
+  evaluation: {
+    x: colX(8),
     y: MAIN_Y,
     tone: "standard",
     iconAccent: "navy",
@@ -244,7 +262,7 @@ export const FLOW_NODES: Record<FlowNodeId, FlowCanvasNode> = {
     detail: "Qualify lead readiness",
   },
   declined: {
-    x: colX(8),
+    x: colX(9),
     y: LOWER_Y,
     tone: "danger",
     iconAccent: "rose",
@@ -252,7 +270,7 @@ export const FLOW_NODES: Record<FlowNodeId, FlowCanvasNode> = {
     detail: "Customer said no",
   },
   hotLead: {
-    x: colX(8),
+    x: colX(9),
     y: MAIN_Y,
     tone: "success",
     iconAccent: "green",
@@ -308,11 +326,21 @@ export const FLOW_EDGES: readonly FlowEdge[] = [
   {
     id: "e10",
     from: "firstContact",
-    to: "evaluation",
+    to: "qualifiedPull",
     type: "h",
     label: "yes",
     conditional: true,
     tone: "success",
+  },
+  { id: "e10b", from: "qualifiedPull", to: "evaluation", type: "h", label: "clean", tone: "success" },
+  {
+    id: "e10c",
+    from: "qualifiedPull",
+    to: "titleFlag",
+    type: "fan",
+    label: "title flagged",
+    conditional: true,
+    tone: "mid",
   },
   {
     id: "e11",

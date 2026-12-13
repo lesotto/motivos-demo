@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 
 import { DashboardContentFrame } from "@/components/header/dashboard-content-frame";
+import { InsightsDataSpendCard } from "@/components/insights/insights-data-spend-card";
 import { InsightsKpiCluster } from "@/components/insights/insights-kpi-cluster";
 import { InsightsKpiTrend } from "@/components/insights/insights-kpi-trend";
 import { InsightsStopReportCard } from "@/components/insights/insights-stop-report-card";
@@ -23,6 +24,7 @@ export function InsightsSection(): React.JSX.Element {
       <InsightsToolbar />
       <InsightsKpiCluster />
       <InsightsKpiTrend />
+      <InsightsDataSpendCard />
       <div className="grid gap-4 lg:grid-cols-2">
         <InsightsStopReportCard tone="hard" rows={hard} />
         <InsightsStopReportCard tone="soft" rows={soft} />
